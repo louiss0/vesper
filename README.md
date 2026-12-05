@@ -102,3 +102,11 @@ Run the paginated registration example with application-owned Zema validation:
 ```sh
 dart run example/registration_example.dart [cardShell|minimal|summaryAside|stepperHeader|modalFrame|inverseBands] [auto|dark|light|nord|dracula|catppuccinMocha|gruvboxDark]
 ```
+
+Run the themed `SingleForm` examples. Without a theme argument, the example lists five dark and five light certified ambient color themes; each scenario is a different kind of form with at most five field components:
+
+```sh
+dart run example/themed_single_form_examples.dart
+dart run example/themed_single_form_examples.dart tokyoNight
+dart run example/themed_single_form_examples.dart githubLight
+```
