@@ -28,36 +28,38 @@ Future<void> activateFocusedAction(dynamic tester) async {
 }
 
 void main() {
-  test('a paginated form retains field state moving backward and forward',
-      () async {
-    await testNocterm('state retention', (tester) async {
-      await tester.pumpComponent(buildForm((_) {}));
+  test(
+    'a paginated form retains field state moving backward and forward',
+    () async {
+      await testNocterm('state retention', (tester) async {
+        await tester.pumpComponent(buildForm((_) {}));
 
-      await tester.enterText('Ada');
-      // name -> age -> Next.
-      await tester.sendTab();
-      await tester.sendArrowUp();
-      await tester.sendTab();
-      await activateFocusedAction(tester);
-      expect(tester.terminalState.containsText('Step 2/2: Contact'), isTrue);
+        await tester.enterText('Ada');
+        // name -> age -> Next.
+        await tester.sendTab();
+        await tester.sendArrowUp();
+        await tester.sendTab();
+        await activateFocusedAction(tester);
+        expect(tester.terminalState.containsText('Step 2/2: Contact'), isTrue);
 
-      await tester.enterText('ada@example.com');
+        await tester.enterText('ada@example.com');
 
-      // email -> Back; go back to page one and confirm state survives.
-      await tester.sendTab();
-      await activateFocusedAction(tester);
-      expect(tester.terminalState.containsText('Step 1/2: Identity'), isTrue);
-      expect(tester.terminalState.containsText('"Ada"'), isTrue);
-      expect(tester.terminalState.containsText('< 19 >'), isTrue);
+        // email -> Back; go back to page one and confirm state survives.
+        await tester.sendTab();
+        await activateFocusedAction(tester);
+        expect(tester.terminalState.containsText('Step 1/2: Identity'), isTrue);
+        expect(tester.terminalState.containsText('"Ada"'), isTrue);
+        expect(tester.terminalState.containsText('< 19 >'), isTrue);
 
-      // Forward again: the email typed on page two is still there.
-      await tester.sendTab();
-      await tester.sendTab();
-      await activateFocusedAction(tester);
-      expect(tester.terminalState.containsText('Step 2/2: Contact'), isTrue);
-      expect(tester.terminalState.containsText('"ada@example.com"'), isTrue);
-    });
-  });
+        // Forward again: the email typed on page two is still there.
+        await tester.sendTab();
+        await tester.sendTab();
+        await activateFocusedAction(tester);
+        expect(tester.terminalState.containsText('Step 2/2: Contact'), isTrue);
+        expect(tester.terminalState.containsText('"ada@example.com"'), isTrue);
+      });
+    },
+  );
 
   test('inactive pages cannot receive focus', () async {
     await testNocterm('inactive focus', (tester) async {
@@ -110,10 +112,7 @@ void main() {
       await activateFocusedAction(tester);
 
       expect(submitted, isNotNull);
-      expect(
-        submitted,
-        {'name': 'Ada', 'age': 19, 'email': ''},
-      );
+      expect(submitted, {'name': 'Ada', 'age': 19, 'email': ''});
       expect(submitted!.keys.toList(), ['name', 'age', 'email']);
     });
   });
@@ -149,10 +148,7 @@ void main() {
       await tester.sendTab();
       await activateFocusedAction(tester);
 
-      expect(
-        submitted,
-        {'first': '', 'second': 'untouched', 'third': 7},
-      );
+      expect(submitted, {'first': '', 'second': 'untouched', 'third': 7});
     });
   });
 

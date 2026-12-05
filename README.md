@@ -66,7 +66,21 @@ Labels must be unique within a form. Later edits do not mutate an already emitte
 
 ### Color theming
 
-The structural theme chooses layout; the ambient color theme chooses colors. `PaginatedForm` exposes no color configuration — supply colors through `NoctermApp(theme:)` or a `TuiTheme` ancestor using a built-in or custom `TuiThemeData`. Each structural theme follows a documented semantic color-role mapping; see [docs/paginated_form_color_roles.md](docs/paginated_form_color_roles.md).
+The structural theme chooses layout; the ambient color theme chooses colors. `PaginatedForm` exposes no color configuration — supply colors through `NoctermApp(theme:)` or a `TuiTheme` ancestor. The package provides 44 certified ambient color themes as immutable color-only constants in a separate themes library, in addition to Nocterm's 6 compatibility themes:
+
+```dart
+import 'package:nocterm/nocterm.dart';
+import 'package:nocterm_form_components/themes.dart';
+
+await runApp(
+  NoctermApp(
+    theme: tokyoNight,
+    child: MyForm(),
+  ),
+);
+```
+
+There is no runtime theme registry; choose a constant directly. See [docs/ambient-color-themes.md](docs/ambient-color-themes.md) for the certified and compatibility theme list, provenance, and audit command. Each structural theme follows a documented semantic color-role mapping; see [docs/paginated_form_color_roles.md](docs/paginated_form_color_roles.md).
 
 ## Examples
 

@@ -118,8 +118,7 @@ void main() {
     });
   });
 
-  test('focus traversal moves through fields and the submit action',
-      () async {
+  test('focus traversal moves through fields and the submit action', () async {
     await testNocterm('traversal', (tester) async {
       await tester.pumpComponent(
         SingleForm(

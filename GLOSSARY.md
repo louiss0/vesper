@@ -43,6 +43,12 @@ The horizontal extent chosen for a paginated form: compact, wide, or full, meani
 **Ambient color theme**:
 The terminal-wide color palette (`TuiThemeData`) supplied by the consuming application. Structural themes reference its semantic color roles but carry no palette of their own.
 
+**Certified ambient color theme**:
+An ambient color theme defined by this project that satisfies the project's contrast, color-vision, licensing, and visual-distinctness expectations.
+
+**Compatibility ambient color theme**:
+An ambient color theme inherited unchanged from Nocterm's built-in themes. It may be documented as a selectable option without being governed by the certified ambient color theme expectations.
+
 **Canvas**:
 The unpainted terminal area beneath a paginated form's structural elements. A structural theme never fills the canvas itself; elements drawn on it use the `background`/`onBackground` roles.
 

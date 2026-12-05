@@ -127,8 +127,11 @@ void main() {
 
     test('skips participants on inactive pages', () {
       final controller = FormController();
-      final pageZero = controller.registerField('zero', () => null,
-          pageIndex: 0);
+      final pageZero = controller.registerField(
+        'zero',
+        () => null,
+        pageIndex: 0,
+      );
       controller.registerField('one', () => null, pageIndex: 1);
       final action = controller.registerAction();
 
@@ -138,12 +141,10 @@ void main() {
       expect(controller.isFocused(action), isTrue);
     });
 
-    test('changing the active page focuses the first participant of it',
-        () {
+    test('changing the active page focuses the first participant of it', () {
       final controller = FormController();
       controller.registerField('zero', () => null, pageIndex: 0);
-      final pageOne = controller.registerField('one', () => null,
-          pageIndex: 1);
+      final pageOne = controller.registerField('one', () => null, pageIndex: 1);
       controller.registerAction();
 
       controller.setActivePage(1);

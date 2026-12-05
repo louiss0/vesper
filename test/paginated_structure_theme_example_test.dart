@@ -84,38 +84,44 @@ void main() {
       },
     );
 
-    test('the example form pages under a non-default ambient color theme', () async {
-      await testNocterm(
-        'paginated example light theme paging',
-        size: const Size(100, 30),
-        (tester) async {
-          await tester.pumpComponent(
-            buildPaginatedStructureThemeExample(
-              colorTheme: TuiThemeData.light,
-              structureTheme: PaginatedFormStructureTheme.cardShell,
-            ),
-          );
+    test(
+      'the example form pages under a non-default ambient color theme',
+      () async {
+        await testNocterm(
+          'paginated example light theme paging',
+          size: const Size(100, 30),
+          (tester) async {
+            await tester.pumpComponent(
+              buildPaginatedStructureThemeExample(
+                colorTheme: TuiThemeData.light,
+                structureTheme: PaginatedFormStructureTheme.cardShell,
+              ),
+            );
 
-          expect(
-            tester.terminalState.containsText('Step 1/3: Profile'),
-            isTrue,
-          );
-          expect(tester.terminalState.containsText('full name'), isTrue);
-          expect(tester.terminalState.containsText('[ Next > ]'), isTrue);
+            expect(
+              tester.terminalState.containsText('Step 1/3: Profile'),
+              isTrue,
+            );
+            expect(tester.terminalState.containsText('full name'), isTrue);
+            expect(tester.terminalState.containsText('[ Next > ]'), isTrue);
 
-          // Page one holds two fields before the Next action.
-          await tester.sendTab();
-          await tester.sendTab();
-          await tester.sendEnter();
-          await tester.pump();
+            // Page one holds two fields before the Next action.
+            await tester.sendTab();
+            await tester.sendTab();
+            await tester.sendEnter();
+            await tester.pump();
 
-          expect(
-            tester.terminalState.containsText('Step 2/3: Preferences'),
-            isTrue,
-          );
-          expect(tester.terminalState.containsText('primary interest'), isTrue);
-        },
-      );
-    });
+            expect(
+              tester.terminalState.containsText('Step 2/3: Preferences'),
+              isTrue,
+            );
+            expect(
+              tester.terminalState.containsText('primary interest'),
+              isTrue,
+            );
+          },
+        );
+      },
+    );
   });
 }
