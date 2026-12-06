@@ -1,7 +1,7 @@
 name: vesper
-description: A starting point for Dart libraries or applications.
+description: Terminal input components and form composition for Nocterm — text, numeric, date/time, file, color, choice, and boolean fields with single and paginated forms.
 version: 1.0.0
-# repository: https://github.com/my_org/my_repo
+repository: https://github.com/louiss0/vesper
 
 environment:
   sdk: ^3.13.2

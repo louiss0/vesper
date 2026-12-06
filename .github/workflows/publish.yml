@@ -1,0 +1,117 @@
+# Publishes vesper to pub.dev when a version tag is pushed.
+#
+# One-time setup (documented in docs/releasing.md):
+#   1. Publish the first version manually with `dart pub publish`.
+#   2. Enable automated publishing on pub.dev/packages/vesper/admin with
+#      repository `louiss0/vesper` and tag pattern `v{{version}}`.
+#
+# Cutting a release:
+#   1. Bump `version` in pubspec.yaml and move the CHANGELOG.md notes into a
+#      `## <version>` section.
+#   2. Commit, then tag with `git tag v<version>` and push the tag.
+name: Publish to pub.dev
+
+on:
+  push:
+    tags:
+      # Must align with the tag-pattern configured on pub.dev: v{{version}}
+      - 'v[0-9]+.[0-9]+.[0-9]+' # stable release, e.g. v1.2.3
+      - 'v[0-9]+.[0-9]+.[0-9]+-*' # prerelease, e.g. v1.2.3-beta.1
+
+# Never run two publishes at the same time.
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    name: Verify release
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dart-lang/setup-dart@v1
+
+      - name: Validate tag matches pubspec version
+        run: |
+          TAG="${GITHUB_REF_NAME#v}"
+          PUBSPEC=$(grep '^version: ' pubspec.yaml | sed 's/^version: //' | tr -d '[:space:]')
+          if [ "$TAG" != "$PUBSPEC" ]; then
+            echo "::error::Tag version '$TAG' does not match pubspec.yaml version '$PUBSPEC'"
+            exit 1
+          fi
+          echo "Tag version matches pubspec.yaml: $TAG"
+
+      - name: Validate CHANGELOG release notes
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          NOTES=$(awk -v version="$VERSION" '
+            /^## / {
+              if (found) exit
+              if ($2 == version) { found=1; next }
+              next
+            }
+            found { print }
+          ' CHANGELOG.md)
+          if [ -z "$(printf '%s' "$NOTES" | tr -d '[:space:]')" ]; then
+            echo "::error::CHANGELOG.md has no release notes section for '## $VERSION'"
+            exit 1
+          fi
+          echo "CHANGELOG.md contains release notes for $VERSION"
+
+      - name: Install dependencies
+        run: dart pub get
+
+      - name: Check formatting
+        run: dart format --output=none --set-exit-if-changed lib test tool example
+
+      - name: Analyze
+        run: dart analyze
+
+      - name: Run tests
+        run: dart test
+
+      - name: Audit certified themes
+        run: dart run tool/theme_audit.dart tool/certified_themes.json
+
+      - name: Validate package for publishing
+        run: dart pub publish --dry-run
+
+  publish:
+    name: Publish to pub.dev
+    needs: verify
+    permissions:
+      id-token: write # Required for authentication using OIDC
+    uses: dart-lang/setup-dart/.github/workflows/publish.yml@v1
+
+  release:
+    name: Create GitHub release
+    needs: publish
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Create GitHub release with CHANGELOG notes
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          awk -v version="$VERSION" '
+            /^## / {
+              if (found) exit
+              if ($2 == version) { found=1; next }
+              next
+            }
+            found { print }
+          ' CHANGELOG.md > release-notes.md
+          args=()
+          if [[ "$VERSION" == *-* ]]; then
+            args+=(--prerelease)
+          fi
+          gh release create "$GITHUB_REF_NAME" \
+            --title "$GITHUB_REF_NAME" \
+            --notes-file release-notes.md \
+            --verify-tag \
+            "${args[@]}"
