@@ -1,8 +1,21 @@
-/// Reusable terminal form components built on Nocterm.
+/// Vesper: reusable terminal input components and form composition for Nocterm.
 ///
 /// Field components own their editing and answer state. Forms are
 /// composition plus aggregation: they read live component values by label
 /// and emit one fixed map when the user activates Submit.
+///
+/// ```dart
+/// import 'package:nocterm/nocterm.dart';
+/// import 'package:vesper/vesper.dart';
+///
+/// SingleForm(
+///   onSubmit: (values) => print(values),
+///   children: const [
+///     TextInput(label: 'name'),
+///     CheckboxField(label: 'subscribe'),
+///   ],
+/// );
+/// ```
 library;
 
 export 'src/core/form_controller.dart';

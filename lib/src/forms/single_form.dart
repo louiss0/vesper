@@ -12,6 +12,51 @@ import '../core/form_scope.dart';
 /// label-keyed map when the user activates Submit. It has no page model
 /// and no validation gate: the consuming application decides what the
 /// emitted values mean and what happens next.
+///
+/// ### Basic usage
+///
+/// ```dart
+/// SingleForm(
+///   onSubmit: (values) => print(values),
+///   children: const [
+///     TextInput(label: 'name'),
+///     EmailInput(label: 'email'),
+///   ],
+/// );
+/// ```
+///
+/// ### Custom submit button (`submitLabel`)
+///
+/// Use [submitLabel] to match the action to the workflow instead of the
+/// default `'Submit'`:
+///
+/// ```dart
+/// SingleForm(
+///   submitLabel: 'Create project',
+///   onSubmit: (values) => print(values),
+///   children: const [
+///     TextInput(label: 'project name'),
+///   ],
+/// );
+/// ```
+///
+/// ### External coordination (`controller`)
+///
+/// Supply a [FormController] via [controller] when the parent needs to read
+/// a live snapshot before submit or drive focus programmatically:
+///
+/// ```dart
+/// final controller = FormController();
+///
+/// SingleForm(
+///   controller: controller,
+///   onSubmit: (values) => print(values),
+///   children: const [
+///     TextInput(label: 'host'),
+///     IntegerStepperField(label: 'port', initialValue: 8080),
+///   ],
+/// );
+/// ```
 class SingleForm extends StatefulComponent {
   const SingleForm({
     super.key,

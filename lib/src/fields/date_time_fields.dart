@@ -575,6 +575,24 @@ class SegmentedCivilFieldState<T, C extends SegmentedCivilField<T>>
 }
 
 /// A segmented keyboard editor for a zoneless [Date].
+///
+/// ### Basic usage
+///
+/// ```dart
+/// const DateField(label: 'start date');
+/// ```
+///
+/// ### Pre-filled date (`initialValue`)
+///
+/// ```dart
+/// DateField(label: 'start date', initialValue: Date(2026, 6, 15));
+/// ```
+///
+/// ### Standalone focus (`standaloneFocused`)
+///
+/// ```dart
+/// const DateField(label: 'start date', standaloneFocused: false);
+/// ```
 class DateField extends SegmentedCivilField<Date> {
   const DateField({
     super.key,
@@ -618,6 +636,24 @@ class DateField extends SegmentedCivilField<Date> {
 class DateFieldState extends SegmentedCivilFieldState<Date, DateField> {}
 
 /// A segmented keyboard editor for a zoneless [Month].
+///
+/// ### Basic usage
+///
+/// ```dart
+/// const MonthField(label: 'billing month');
+/// ```
+///
+/// ### Pre-filled month (`initialValue`)
+///
+/// ```dart
+/// MonthField(label: 'billing month', initialValue: Month(2026, 12));
+/// ```
+///
+/// ### Standalone focus (`standaloneFocused`)
+///
+/// ```dart
+/// const MonthField(label: 'billing month', standaloneFocused: false);
+/// ```
 class MonthField extends SegmentedCivilField<Month> {
   const MonthField({
     super.key,
@@ -658,6 +694,24 @@ class MonthField extends SegmentedCivilField<Month> {
 class MonthFieldState extends SegmentedCivilFieldState<Month, MonthField> {}
 
 /// A segmented keyboard editor for an ISO-8601 [Week].
+///
+/// ### Basic usage
+///
+/// ```dart
+/// const WeekField(label: 'sprint week');
+/// ```
+///
+/// ### Pre-filled week (`initialValue`)
+///
+/// ```dart
+/// WeekField(label: 'sprint week', initialValue: Week(2026, 48));
+/// ```
+///
+/// ### Standalone focus (`standaloneFocused`)
+///
+/// ```dart
+/// const WeekField(label: 'sprint week', standaloneFocused: false);
+/// ```
 class WeekField extends SegmentedCivilField<Week> {
   const WeekField({
     super.key,
@@ -701,6 +755,34 @@ class WeekFieldState extends SegmentedCivilFieldState<Week, WeekField> {}
 ///
 /// Hour/minute precision is the default. Set [includeSeconds] to add a
 /// fixed-width seconds segment; fractional seconds are outside v1.
+///
+/// ### Basic usage
+///
+/// ```dart
+/// const TimeField(label: 'backup time');
+/// ```
+///
+/// ### Pre-filled time (`initialValue`)
+///
+/// ```dart
+/// TimeField(label: 'backup time', initialValue: Time(2, 30));
+/// ```
+///
+/// ### Second precision (`includeSeconds`)
+///
+/// ```dart
+/// TimeField(
+///   label: 'cutoff time',
+///   includeSeconds: true,
+///   initialValue: Time(23, 59, 30),
+/// );
+/// ```
+///
+/// ### Standalone focus (`standaloneFocused`)
+///
+/// ```dart
+/// const TimeField(label: 'backup time', standaloneFocused: false);
+/// ```
 class TimeField extends SegmentedCivilField<Time> {
   const TimeField({
     super.key,
@@ -771,6 +853,39 @@ class TimeFieldState extends SegmentedCivilFieldState<Time, TimeField> {}
 ///
 /// The editor contains date segments followed by time segments. Seconds are
 /// included when [includeSeconds] is true.
+///
+/// ### Basic usage
+///
+/// ```dart
+/// const LocalDateTimeField(label: 'maintenance window');
+/// ```
+///
+/// ### Pre-filled date and time (`initialValue`)
+///
+/// ```dart
+/// LocalDateTimeField(
+///   label: 'maintenance window',
+///   initialValue: LocalDateTime(Date(2026, 6, 15), Time(3, 0)),
+/// );
+/// ```
+///
+/// ### Second precision (`includeSeconds`)
+///
+/// ```dart
+/// const LocalDateTimeField(
+///   label: 'exact timestamp',
+///   includeSeconds: true,
+/// );
+/// ```
+///
+/// ### Standalone focus (`standaloneFocused`)
+///
+/// ```dart
+/// const LocalDateTimeField(
+///   label: 'maintenance window',
+///   standaloneFocused: false,
+/// );
+/// ```
 class LocalDateTimeField extends SegmentedCivilField<LocalDateTime> {
   const LocalDateTimeField({
     super.key,

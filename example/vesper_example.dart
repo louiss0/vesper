@@ -1,7 +1,7 @@
 import 'dart:io';
 
 import 'package:nocterm/nocterm.dart';
-import 'package:nocterm_form_components/nocterm_form_components.dart';
+import 'package:vesper/vesper.dart';
 
 /// Minimal end-to-end example of composing public field components in a form.
 Future<void> main() async {

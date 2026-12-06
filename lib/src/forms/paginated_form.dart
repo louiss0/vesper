@@ -69,6 +69,79 @@ class FormPage {
 /// forward; Submit is available on the final page and emits values from
 /// every page, including pages the user never visited. Page changes never
 /// validate, clear, emit, or transform values.
+///
+/// ### Basic usage
+///
+/// ```dart
+/// PaginatedForm(
+///   onSubmit: (values) => print(values),
+///   pages: const [
+///     FormPage(
+///       title: 'Account',
+///       children: [TextInput(label: 'username')],
+///     ),
+///     FormPage(
+///       title: 'Contact',
+///       children: [EmailInput(label: 'email')],
+///     ),
+///   ],
+/// );
+/// ```
+///
+/// ### Custom navigation and submit labels (`backLabel`, `nextLabel`, `submitLabel`)
+///
+/// [backLabel], [nextLabel], and [submitLabel] work together to customize the
+/// form's step actions:
+///
+/// ```dart
+/// PaginatedForm(
+///   backLabel: 'Previous',
+///   nextLabel: 'Continue',
+///   submitLabel: 'Finish setup',
+///   onSubmit: (values) => print(values),
+///   pages: const [
+///     FormPage(title: 'Step 1', children: [TextInput(label: 'org')]),
+///     FormPage(title: 'Step 2', children: [CheckboxField(label: 'agree')]),
+///   ],
+/// );
+/// ```
+///
+/// ### Layout and horizontal extent (`structureTheme`, `width`)
+///
+/// [structureTheme] chooses how the header, page body, progress metadata, and
+/// actions are arranged (without setting colors), while [width] controls how
+/// much of the terminal width the centered form occupies:
+///
+/// ```dart
+/// PaginatedForm(
+///   structureTheme: PaginatedFormStructureTheme.cardShell,
+///   width: PaginatedFormWidth.wide,
+///   onSubmit: (values) => print(values),
+///   pages: const [
+///     FormPage(title: 'Basics', children: [TextInput(label: 'name')]),
+///     FormPage(title: 'Confirm', children: [YesNoField(label: 'deploy')]),
+///   ],
+/// );
+/// ```
+///
+/// ### External coordination (`controller`)
+///
+/// Pass an externally owned [FormController] via [controller] to inspect the
+/// active page or read live field answers across pages (for example, to render
+/// a review step):
+///
+/// ```dart
+/// final controller = FormController();
+///
+/// PaginatedForm(
+///   controller: controller,
+///   onSubmit: (values) => print(values),
+///   pages: const [
+///     FormPage(title: 'Profile', children: [TextInput(label: 'name')]),
+///     FormPage(title: 'Review', children: [FormNote('Ready to submit.')]),
+///   ],
+/// );
+/// ```
 class PaginatedForm extends StatefulComponent {
   const PaginatedForm({
     super.key,

@@ -10,6 +10,45 @@ import '../core/form_field.dart';
 /// Disabled options remain visible but are skipped by keyboard movement and
 /// cannot be selected. [initiallySelected] seeds a control when no explicit
 /// initial value is supplied.
+///
+/// ### Basic usage
+///
+/// ```dart
+/// const ChoiceOption(value: 'mit', label: 'MIT');
+/// ```
+///
+/// ### Explanatory text (`description`)
+///
+/// ```dart
+/// const ChoiceOption(
+///   value: 'canary',
+///   label: 'Canary',
+///   description: 'Roll out to 5% of traffic first',
+/// );
+/// ```
+///
+/// ### Disabled option (`disabled`)
+///
+/// ```dart
+/// const ChoiceOption(
+///   value: 'legacy',
+///   label: 'Legacy',
+///   disabled: true,
+/// );
+/// ```
+///
+/// ### Seeding from the option itself (`initiallySelected`)
+///
+/// Used when the enclosing choice field does not pass an explicit
+/// `initialValue` / `initialValues`:
+///
+/// ```dart
+/// const ChoiceOption(
+///   value: 'staging',
+///   label: 'Staging',
+///   initiallySelected: true,
+/// );
+/// ```
 class ChoiceOption<T> {
   const ChoiceOption({
     required this.value,
@@ -77,6 +116,60 @@ final class _SingleChoiceSelection<T> {
 /// or the control is seeded. Arrow keys move the highlight without changing
 /// the answer, Enter or Space commits the highlighted option, and Ctrl+U
 /// clears the answer. The control takes one form focus stop.
+///
+/// ### Basic usage
+///
+/// ```dart
+/// RadioList<String>(
+///   label: 'environment',
+///   options: const [
+///     ChoiceOption(value: 'dev', label: 'Development'),
+///     ChoiceOption(value: 'prod', label: 'Production'),
+///   ],
+/// );
+/// ```
+///
+/// ### Pre-selected answer (`initialValue`)
+///
+/// ```dart
+/// RadioList<String>(
+///   label: 'environment',
+///   initialValue: 'dev',
+///   options: const [
+///     ChoiceOption(value: 'dev', label: 'Development'),
+///     ChoiceOption(value: 'prod', label: 'Production'),
+///   ],
+/// );
+/// ```
+///
+/// ### Horizontal layout (`horizontal`)
+///
+/// Renders options in a single row and switches highlight movement to
+/// Left/Right arrows:
+///
+/// ```dart
+/// RadioList<String>(
+///   label: 'role',
+///   horizontal: true,
+///   options: const [
+///     ChoiceOption(value: 'member', label: 'Member'),
+///     ChoiceOption(value: 'admin', label: 'Admin'),
+///   ],
+/// );
+/// ```
+///
+/// ### Standalone focus (`standaloneFocused`)
+///
+/// ```dart
+/// RadioList<String>(
+///   label: 'role',
+///   standaloneFocused: false,
+///   options: const [
+///     ChoiceOption(value: 'member', label: 'Member'),
+///     ChoiceOption(value: 'admin', label: 'Admin'),
+///   ],
+/// );
+/// ```
 class RadioList<T> extends StatefulFormField {
   RadioList({
     super.key,
@@ -170,6 +263,56 @@ class RadioListState<T> extends FormFieldState<RadioList<T>> {
 /// highlight without committing, Enter or Space chooses the highlighted
 /// option and collapses, Escape or focus loss cancels unchanged, and Ctrl+U
 /// clears the answer.
+///
+/// ### Basic usage
+///
+/// ```dart
+/// CompactSingleSelect<String>(
+///   label: 'license',
+///   options: const [
+///     ChoiceOption(value: 'mit', label: 'MIT'),
+///     ChoiceOption(value: 'apache', label: 'Apache-2.0'),
+///   ],
+/// );
+/// ```
+///
+/// ### Pre-selected answer (`initialValue`)
+///
+/// ```dart
+/// CompactSingleSelect<String>(
+///   label: 'license',
+///   initialValue: 'mit',
+///   options: const [
+///     ChoiceOption(value: 'mit', label: 'MIT'),
+///     ChoiceOption(value: 'apache', label: 'Apache-2.0'),
+///   ],
+/// );
+/// ```
+///
+/// ### Empty-state prompt (`placeholder`)
+///
+/// Shown when the current value is `null` (default `'Select…'`):
+///
+/// ```dart
+/// CompactSingleSelect<String>(
+///   label: 'severity',
+///   placeholder: 'Choose severity…',
+///   options: const [
+///     ChoiceOption(value: 'sev1', label: 'SEV1 - critical'),
+///     ChoiceOption(value: 'sev2', label: 'SEV2 - major'),
+///   ],
+/// );
+/// ```
+///
+/// ### Standalone focus (`standaloneFocused`)
+///
+/// ```dart
+/// CompactSingleSelect<String>(
+///   label: 'license',
+///   standaloneFocused: false,
+///   options: const [ChoiceOption(value: 'mit', label: 'MIT')],
+/// );
+/// ```
 class CompactSingleSelect<T> extends StatefulFormField {
   CompactSingleSelect({
     super.key,
@@ -313,6 +456,75 @@ class CompactSingleSelectState<T>
 /// control is seeded. Selected values are exposed in user selection order as
 /// an immutable list. Enter or Space toggles the highlighted enabled option,
 /// arrows move without changing the answer, and Ctrl+U clears the answer.
+///
+/// ### Basic usage
+///
+/// ```dart
+/// CheckboxGroup<String>(
+///   label: 'channels',
+///   options: const [
+///     ChoiceOption(value: 'email', label: 'Email'),
+///     ChoiceOption(value: 'slack', label: 'Slack'),
+///   ],
+/// );
+/// ```
+///
+/// ### Pre-selected answers (`initialValues`)
+///
+/// ```dart
+/// CheckboxGroup<String>(
+///   label: 'channels',
+///   initialValues: const ['email'],
+///   options: const [
+///     ChoiceOption(value: 'email', label: 'Email'),
+///     ChoiceOption(value: 'slack', label: 'Slack'),
+///   ],
+/// );
+/// ```
+///
+/// ### Selection bounds (`minSelections`, `maxSelections`)
+///
+/// [minSelections] and [maxSelections] define the expected selection count
+/// range (`maxSelections` must be `>= minSelections`). [maxSelections] is
+/// enforced interactively when toggling; [minSelections] is metadata for
+/// application-owned validation:
+///
+/// ```dart
+/// CheckboxGroup<String>(
+///   label: 'top priorities',
+///   minSelections: 1,
+///   maxSelections: 2,
+///   options: const [
+///     ChoiceOption(value: 'speed', label: 'Speed'),
+///     ChoiceOption(value: 'safety', label: 'Safety'),
+///     ChoiceOption(value: 'cost', label: 'Cost'),
+///   ],
+/// );
+/// ```
+///
+/// ### Horizontal layout (`horizontal`)
+///
+/// ```dart
+/// CheckboxGroup<String>(
+///   label: 'days',
+///   horizontal: true,
+///   options: const [
+///     ChoiceOption(value: 'mon', label: 'Mon'),
+///     ChoiceOption(value: 'wed', label: 'Wed'),
+///     ChoiceOption(value: 'fri', label: 'Fri'),
+///   ],
+/// );
+/// ```
+///
+/// ### Standalone focus (`standaloneFocused`)
+///
+/// ```dart
+/// CheckboxGroup<String>(
+///   label: 'channels',
+///   standaloneFocused: false,
+///   options: const [ChoiceOption(value: 'email', label: 'Email')],
+/// );
+/// ```
 class CheckboxGroup<T> extends StatefulFormField {
   CheckboxGroup({
     super.key,
@@ -454,6 +666,73 @@ class CheckboxGroupState<T> extends FormFieldState<CheckboxGroup<T>> {
 /// Space toggles temporary editing state while expanded; Enter commits the
 /// temporary selections in user selection order and closes. Escape, Tab, or
 /// focus loss cancels uncommitted changes. Ctrl+U clears the answer to null.
+///
+/// ### Basic usage
+///
+/// ```dart
+/// CompactMultiSelect<String>(
+///   label: 'notify',
+///   options: const [
+///     ChoiceOption(value: 'slack', label: 'Slack'),
+///     ChoiceOption(value: 'email', label: 'Email'),
+///   ],
+/// );
+/// ```
+///
+/// ### Pre-selected answers (`initialValues`)
+///
+/// ```dart
+/// CompactMultiSelect<String>(
+///   label: 'notify',
+///   initialValues: const ['slack'],
+///   options: const [
+///     ChoiceOption(value: 'slack', label: 'Slack'),
+///     ChoiceOption(value: 'email', label: 'Email'),
+///   ],
+/// );
+/// ```
+///
+/// ### Selection bounds (`minSelections`, `maxSelections`)
+///
+/// [minSelections] and [maxSelections] pair together to describe the valid
+/// selection range. [maxSelections] caps toggling while expanded;
+/// [minSelections] is preserved for application-owned validation:
+///
+/// ```dart
+/// CompactMultiSelect<String>(
+///   label: 'reviewers',
+///   minSelections: 1,
+///   maxSelections: 2,
+///   options: const [
+///     ChoiceOption(value: 'ada', label: 'Ada'),
+///     ChoiceOption(value: 'grace', label: 'Grace'),
+///     ChoiceOption(value: 'linus', label: 'Linus'),
+///   ],
+/// );
+/// ```
+///
+/// ### Empty-state prompt (`placeholder`)
+///
+/// ```dart
+/// CompactMultiSelect<String>(
+///   label: 'tags',
+///   placeholder: 'Pick tags…',
+///   options: const [
+///     ChoiceOption(value: 'cli', label: 'CLI'),
+///     ChoiceOption(value: 'tui', label: 'TUI'),
+///   ],
+/// );
+/// ```
+///
+/// ### Standalone focus (`standaloneFocused`)
+///
+/// ```dart
+/// CompactMultiSelect<String>(
+///   label: 'tags',
+///   standaloneFocused: false,
+///   options: const [ChoiceOption(value: 'cli', label: 'CLI')],
+/// );
+/// ```
 class CompactMultiSelect<T> extends StatefulFormField {
   CompactMultiSelect({
     super.key,

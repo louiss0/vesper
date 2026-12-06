@@ -1,4 +1,4 @@
-# Nocterm Form Components
+# Vesper
 
 Reusable terminal field components and form composition for [Nocterm](https://pub.dev/packages/nocterm).
 
@@ -16,7 +16,7 @@ Field components own their own editing and answer state. Forms arrange those fie
 
 ```dart
 import 'package:nocterm/nocterm.dart';
-import 'package:nocterm_form_components/nocterm_form_components.dart';
+import 'package:vesper/vesper.dart';
 
 Future<void> main() async {
   Map<String, Object?>? submission;
@@ -70,7 +70,7 @@ The structural theme chooses layout; the ambient color theme chooses colors. `Pa
 
 ```dart
 import 'package:nocterm/nocterm.dart';
-import 'package:nocterm_form_components/themes.dart';
+import 'package:vesper/themes.dart';
 
 await runApp(
   NoctermApp(
@@ -87,7 +87,7 @@ There is no runtime theme registry; choose a constant directly. See [docs/ambien
 Run the minimal example:
 
 ```sh
-dart run example/nocterm_form_components_example.dart
+dart run example/vesper_example.dart
 ```
 
 Run the same developer questionnaire in either form presentation:

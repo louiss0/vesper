@@ -27,14 +27,14 @@ void main() {
     )
     ..writeln()
     ..writeln(
-      'This package provides 50 selectable ambient color themes in total: 44 certified ambient color themes in `package:nocterm_form_components/themes.dart` plus the 6 compatibility ambient color themes built into Nocterm. Certified constants are immutable, color-only `TuiThemeData` values. Forms remain color-blind; the consuming application supplies the selected ambient theme through `NoctermApp(theme:)` or a `TuiTheme` ancestor.',
+      'This package provides 50 selectable ambient color themes in total: 44 certified ambient color themes in `package:vesper/themes.dart` plus the 6 compatibility ambient color themes built into Nocterm. Certified constants are immutable, color-only `TuiThemeData` values. Forms remain color-blind; the consuming application supplies the selected ambient theme through `NoctermApp(theme:)` or a `TuiTheme` ancestor.',
     )
     ..writeln()
     ..writeln('## Usage')
     ..writeln()
     ..writeln('```dart')
     ..writeln("import 'package:nocterm/nocterm.dart';")
-    ..writeln("import 'package:nocterm_form_components/themes.dart';")
+    ..writeln("import 'package:vesper/themes.dart';")
     ..writeln()
     ..writeln('await runApp(')
     ..writeln('  NoctermApp(')

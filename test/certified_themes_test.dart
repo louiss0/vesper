@@ -2,7 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:nocterm/nocterm.dart';
-import 'package:nocterm_form_components/themes.dart';
+import 'package:vesper/themes.dart';
 import 'package:test/test.dart';
 
 void expectColor(Color actual, int expected) {

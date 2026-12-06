@@ -339,6 +339,39 @@ const Map<String, String> _cssNamedColors = {
 /// The answer is always the exact current text, including unfinished or
 /// malformed color notation. The preview parses that text only for display and
 /// always pairs any color swatch with canonical text and numeric channels.
+///
+/// ### Basic usage
+///
+/// ```dart
+/// const ColorTextInput(label: 'accent color');
+/// ```
+///
+/// ### Pre-filled color notation (`initialValue`)
+///
+/// ```dart
+/// const ColorTextInput(label: 'accent color', initialValue: '#663399');
+/// ```
+///
+/// ### Change notifications (`onChanged`)
+///
+/// ```dart
+/// ColorTextInput(
+///   label: 'accent color',
+///   onChanged: (text) => print('Color text: $text'),
+/// );
+/// ```
+///
+/// ### Custom editor width (`width`)
+///
+/// ```dart
+/// const ColorTextInput(label: 'accent color', width: 42);
+/// ```
+///
+/// ### Standalone focus (`standaloneFocused`)
+///
+/// ```dart
+/// const ColorTextInput(label: 'accent color', standaloneFocused: false);
+/// ```
 class ColorTextInput extends StatefulFormField {
   const ColorTextInput({
     super.key,
@@ -499,6 +532,56 @@ const defaultColorSwatches = <ColorSwatch>[
 /// highlighted swatch and emits its typed [RgbColor]. Every color cell and the
 /// selected preview pair color with readable names, canonical hex, and numeric
 /// channels rather than relying on color alone.
+///
+/// ### Basic usage
+///
+/// ```dart
+/// const ColorPaletteInput(label: 'brand color');
+/// ```
+///
+/// ### Pre-selected color (`initialValue`)
+///
+/// ```dart
+/// const ColorPaletteInput(
+///   label: 'brand color',
+///   initialValue: RgbColor(102, 51, 153),
+/// );
+/// ```
+///
+/// ### Custom palette grid (`swatches`, `columns`, `width`)
+///
+/// [swatches] supplies the choices, [columns] sets the grid column count
+/// (and Up/Down stride), and [width] sets the total grid width divided across
+/// columns:
+///
+/// ```dart
+/// const ColorPaletteInput(
+///   label: 'status color',
+///   swatches: [
+///     ColorSwatch('ok', RgbColor(0, 160, 80)),
+///     ColorSwatch('warn', RgbColor(220, 160, 0)),
+///     ColorSwatch('error', RgbColor(210, 50, 50)),
+///     ColorSwatch('info', RgbColor(40, 120, 220)),
+///   ],
+///   columns: 2,
+///   width: 40,
+/// );
+/// ```
+///
+/// ### Change notifications (`onChanged`)
+///
+/// ```dart
+/// ColorPaletteInput(
+///   label: 'brand color',
+///   onChanged: (color) => print('Selected: ${color.toHex()}'),
+/// );
+/// ```
+///
+/// ### Standalone focus (`standaloneFocused`)
+///
+/// ```dart
+/// const ColorPaletteInput(label: 'brand color', standaloneFocused: false);
+/// ```
 class ColorPaletteInput extends StatefulFormField {
   const ColorPaletteInput({
     super.key,

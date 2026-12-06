@@ -1,5 +1,5 @@
 import 'package:nocterm/nocterm.dart' hide isEmpty;
-import 'package:nocterm_form_components/nocterm_form_components.dart';
+import 'package:vesper/vesper.dart';
 import 'package:test/test.dart';
 
 Future<void> sendCtrlU(NoctermTester tester) {

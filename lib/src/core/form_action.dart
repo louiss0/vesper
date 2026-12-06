@@ -23,6 +23,71 @@ enum FormActionSurface {
 /// fields but never contribute answer entries to the submission map.
 /// Enter or Space activates the action. Actions work standalone when no
 /// form exists.
+///
+/// ### Basic usage
+///
+/// ```dart
+/// FormAction(
+///   label: 'Continue',
+///   onActivated: () => print('activated'),
+/// );
+/// ```
+///
+/// ### Primary emphasis (`primary`)
+///
+/// Set [primary] to `true` to highlight the action with the theme's `primary`
+/// fill and `onPrimary` foreground when focused:
+///
+/// ```dart
+/// FormAction(
+///   label: 'Submit',
+///   primary: true,
+///   onActivated: () => print('submitted'),
+/// );
+/// ```
+///
+/// ### Background pairing (`surface`)
+///
+/// Set [surface] to [FormActionSurface.canvas] when the action sits directly
+/// on the terminal canvas (`onBackground`), or leave the default
+/// [FormActionSurface.surface] when it sits on a `surface`-filled container
+/// (`onSurface`):
+///
+/// ```dart
+/// FormAction(
+///   label: 'Cancel',
+///   surface: FormActionSurface.canvas,
+///   onActivated: () => print('cancelled'),
+/// );
+/// ```
+///
+/// ### Conditional focusability (`focusableWhen`)
+///
+/// Provide [focusableWhen] so the form controller skips the action during
+/// Tab traversal whenever the predicate returns `false`:
+///
+/// ```dart
+/// var canGoBack = false;
+///
+/// FormAction(
+///   label: '< Back',
+///   focusableWhen: () => canGoBack,
+///   onActivated: () => print('back'),
+/// );
+/// ```
+///
+/// ### Standalone focus (`standaloneFocused`)
+///
+/// Outside a form, [standaloneFocused] controls whether the action accepts
+/// keyboard input (defaults to `true`). Inside a form it is ignored:
+///
+/// ```dart
+/// FormAction(
+///   label: 'Preview',
+///   standaloneFocused: false,
+///   onActivated: () {},
+/// );
+/// ```
 class FormAction extends StatefulComponent {
   const FormAction({
     super.key,

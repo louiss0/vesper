@@ -2,7 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:nocterm/nocterm.dart';
-import 'package:nocterm_form_components/nocterm_form_components.dart';
+import 'package:vesper/vesper.dart';
 
 /// The ambient color themes offered by the example's third CLI argument.
 ///

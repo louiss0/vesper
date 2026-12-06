@@ -62,6 +62,30 @@ final class _StrictBooleanToggle {
 ///
 /// Checkbox answers are always true or false and default to false. Enter or
 /// Space toggles the answer. False is a real answer, not a missing value.
+///
+/// ### Basic usage
+///
+/// ```dart
+/// const CheckboxField(label: 'initialize git repository');
+/// ```
+///
+/// ### Starting checked (`initialValue`)
+///
+/// ```dart
+/// const CheckboxField(
+///   label: 'initialize git repository',
+///   initialValue: true,
+/// );
+/// ```
+///
+/// ### Standalone focus (`standaloneFocused`)
+///
+/// ```dart
+/// const CheckboxField(
+///   label: 'accept terms',
+///   standaloneFocused: false,
+/// );
+/// ```
 class CheckboxField extends StatefulFormField {
   const CheckboxField({
     super.key,
@@ -93,6 +117,24 @@ class CheckboxFieldState extends _StrictBooleanFieldState<CheckboxField> {
 ///
 /// Switch answers are always true or false and default to false. Enter or
 /// Space toggles the answer.
+///
+/// ### Basic usage
+///
+/// ```dart
+/// const SwitchField(label: 'dry run');
+/// ```
+///
+/// ### Starting enabled (`initialValue`)
+///
+/// ```dart
+/// const SwitchField(label: 'dry run', initialValue: true);
+/// ```
+///
+/// ### Standalone focus (`standaloneFocused`)
+///
+/// ```dart
+/// const SwitchField(label: 'dry run', standaloneFocused: false);
+/// ```
 class SwitchField extends StatefulFormField {
   const SwitchField({
     super.key,
@@ -125,6 +167,37 @@ class SwitchFieldState extends _StrictBooleanFieldState<SwitchField> {
 /// The answer is null until Yes or No is explicitly activated. Left and
 /// Right move the highlight without answering, Enter or Space activates the
 /// highlighted side, Y and N answer directly, and Ctrl+U clears the answer.
+///
+/// ### Basic usage
+///
+/// ```dart
+/// const YesNoField(label: 'send invitation email');
+/// ```
+///
+/// ### Pre-selected answer (`initialValue`)
+///
+/// ```dart
+/// const YesNoField(label: 'send invitation email', initialValue: true);
+/// ```
+///
+/// ### Custom affirmative and negative labels (`yesLabel`, `noLabel`)
+///
+/// [yesLabel] and [noLabel] customize the two visible choices together
+/// (defaults `'Yes'` and `'No'`):
+///
+/// ```dart
+/// const YesNoField(
+///   label: 'deployment mode',
+///   yesLabel: 'Approve',
+///   noLabel: 'Reject',
+/// );
+/// ```
+///
+/// ### Standalone focus (`standaloneFocused`)
+///
+/// ```dart
+/// const YesNoField(label: 'confirm', standaloneFocused: false);
+/// ```
 class YesNoField extends StatefulFormField {
   const YesNoField({
     super.key,

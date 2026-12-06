@@ -17,6 +17,21 @@ import '../core/form_field.dart';
 /// When accepted, [value] is inserted instead when one was supplied;
 /// otherwise the label itself is inserted. Accepting a suggestion never
 /// constrains later edits: the answer remains free text.
+///
+/// ### Basic usage
+///
+/// ```dart
+/// const TextSuggestion(label: 'Platform');
+/// ```
+///
+/// ### Separate insertion text (`value`)
+///
+/// Supply [value] when accepting the suggestion should insert a different
+/// string than the displayed [label]:
+///
+/// ```dart
+/// const TextSuggestion(label: 'US East (Virginia)', value: 'us-east-1');
+/// ```
 class TextSuggestion {
   const TextSuggestion({required this.label, this.value});
 
@@ -69,6 +84,39 @@ abstract class _TextInputBase extends StatefulFormField {
 /// The exact typed string is the answer, including whitespace and malformed
 /// or unfinished input. Plain Enter is consumed by the editor and does not
 /// activate form actions.
+///
+/// ### Basic usage
+///
+/// ```dart
+/// const TextInput(label: 'project name');
+/// ```
+///
+/// ### Pre-filled seed text (`initialValue`)
+///
+/// ```dart
+/// const TextInput(label: 'project name', initialValue: 'vesper-cli');
+/// ```
+///
+/// ### Empty-field hint (`placeholder`)
+///
+/// ```dart
+/// const TextInput(label: 'project name', placeholder: 'my-app');
+/// ```
+///
+/// ### Custom editor width (`width`)
+///
+/// ```dart
+/// const TextInput(label: 'short code', width: 16);
+/// ```
+///
+/// ### Standalone focus (`standaloneFocused`)
+///
+/// Outside a form, set [standaloneFocused] to `false` to render the field
+/// unfocused (ignored inside a form):
+///
+/// ```dart
+/// const TextInput(label: 'preview', standaloneFocused: false);
+/// ```
 class TextInput extends _TextInputBase {
   const TextInput({
     super.key,
@@ -88,6 +136,49 @@ class TextInput extends _TextInputBase {
 /// Plain Enter inserts a newline rather than submitting, changing pages, or
 /// activating a form action. Embedded newlines are preserved exactly in the
 /// answer.
+///
+/// ### Basic usage
+///
+/// ```dart
+/// const MultilineTextInput(label: 'description');
+/// ```
+///
+/// ### Pre-filled multiline text (`initialValue`)
+///
+/// ```dart
+/// const MultilineTextInput(
+///   label: 'release notes',
+///   initialValue: 'Initial release\nAdded CLI support',
+/// );
+/// ```
+///
+/// ### Empty-field hint (`placeholder`)
+///
+/// ```dart
+/// const MultilineTextInput(
+///   label: 'summary',
+///   placeholder: 'Describe what changed...',
+/// );
+/// ```
+///
+/// ### Box dimensions (`width`, `maxLines`)
+///
+/// [width] sets the editor width in terminal cells and [maxLines] caps the
+/// line count (default `3`, or `null` for unlimited lines):
+///
+/// ```dart
+/// const MultilineTextInput(
+///   label: 'bio',
+///   width: 56,
+///   maxLines: 5,
+/// );
+/// ```
+///
+/// ### Standalone focus (`standaloneFocused`)
+///
+/// ```dart
+/// const MultilineTextInput(label: 'notes', standaloneFocused: false);
+/// ```
 class MultilineTextInput extends _TextInputBase {
   const MultilineTextInput({
     super.key,
@@ -107,6 +198,36 @@ class MultilineTextInput extends _TextInputBase {
 ///
 /// Search preserves exact free text. As a small editing affordance, Ctrl+U
 /// clears the current search text.
+///
+/// ### Basic usage
+///
+/// ```dart
+/// const SearchInput(label: 'filter');
+/// ```
+///
+/// ### Pre-filled query (`initialValue`)
+///
+/// ```dart
+/// const SearchInput(label: 'filter', initialValue: 'status:open');
+/// ```
+///
+/// ### Empty-field hint (`placeholder`)
+///
+/// ```dart
+/// const SearchInput(label: 'filter', placeholder: 'Search packages...');
+/// ```
+///
+/// ### Custom editor width (`width`)
+///
+/// ```dart
+/// const SearchInput(label: 'filter', width: 50);
+/// ```
+///
+/// ### Standalone focus (`standaloneFocused`)
+///
+/// ```dart
+/// const SearchInput(label: 'filter', standaloneFocused: false);
+/// ```
 class SearchInput extends _TextInputBase {
   const SearchInput({
     super.key,
@@ -123,9 +244,38 @@ class SearchInput extends _TextInputBase {
 
 /// A semantic single-line email field.
 ///
-/// Nocterm Form Components v1 is not a validation framework: this component
-/// preserves exactly what was typed and leaves address validation to the
-/// consuming application.
+/// Vesper is not a validation framework: this component preserves exactly
+/// what was typed and leaves address validation to the consuming application.
+///
+/// ### Basic usage
+///
+/// ```dart
+/// const EmailInput(label: 'email');
+/// ```
+///
+/// ### Pre-filled address (`initialValue`)
+///
+/// ```dart
+/// const EmailInput(label: 'work email', initialValue: 'ada@example.com');
+/// ```
+///
+/// ### Empty-field hint (`placeholder`)
+///
+/// ```dart
+/// const EmailInput(label: 'work email', placeholder: 'you@company.com');
+/// ```
+///
+/// ### Custom editor width (`width`)
+///
+/// ```dart
+/// const EmailInput(label: 'work email', width: 44);
+/// ```
+///
+/// ### Standalone focus (`standaloneFocused`)
+///
+/// ```dart
+/// const EmailInput(label: 'work email', standaloneFocused: false);
+/// ```
 class EmailInput extends _TextInputBase {
   const EmailInput({
     super.key,
@@ -143,6 +293,39 @@ class EmailInput extends _TextInputBase {
 /// A semantic single-line URL field.
 ///
 /// The exact typed text is emitted without validation or normalization.
+///
+/// ### Basic usage
+///
+/// ```dart
+/// const UrlInput(label: 'homepage');
+/// ```
+///
+/// ### Pre-filled URL (`initialValue`)
+///
+/// ```dart
+/// const UrlInput(label: 'repository', initialValue: 'https://example.com');
+/// ```
+///
+/// ### Empty-field hint (`placeholder`)
+///
+/// ```dart
+/// const UrlInput(
+///   label: 'webhook',
+///   placeholder: 'https://hooks.example.com/notify',
+/// );
+/// ```
+///
+/// ### Custom editor width (`width`)
+///
+/// ```dart
+/// const UrlInput(label: 'webhook', width: 52);
+/// ```
+///
+/// ### Standalone focus (`standaloneFocused`)
+///
+/// ```dart
+/// const UrlInput(label: 'webhook', standaloneFocused: false);
+/// ```
 class UrlInput extends _TextInputBase {
   const UrlInput({
     super.key,
@@ -160,6 +343,36 @@ class UrlInput extends _TextInputBase {
 /// A semantic single-line telephone field.
 ///
 /// The exact typed text is emitted without validation or normalization.
+///
+/// ### Basic usage
+///
+/// ```dart
+/// const TelephoneInput(label: 'phone');
+/// ```
+///
+/// ### Pre-filled number (`initialValue`)
+///
+/// ```dart
+/// const TelephoneInput(label: 'on-call phone', initialValue: '+1 555-0100');
+/// ```
+///
+/// ### Empty-field hint (`placeholder`)
+///
+/// ```dart
+/// const TelephoneInput(label: 'phone', placeholder: '+1 555-0199');
+/// ```
+///
+/// ### Custom editor width (`width`)
+///
+/// ```dart
+/// const TelephoneInput(label: 'phone', width: 24);
+/// ```
+///
+/// ### Standalone focus (`standaloneFocused`)
+///
+/// ```dart
+/// const TelephoneInput(label: 'phone', standaloneFocused: false);
+/// ```
 class TelephoneInput extends _TextInputBase {
   const TelephoneInput({
     super.key,
@@ -180,6 +393,45 @@ class TelephoneInput extends _TextInputBase {
 /// the consuming application can perform its own authentication or storage
 /// behavior. This component does not provide encryption, secure storage,
 /// confirmation pairing, strength measurement, or reveal behavior.
+///
+/// ### Basic usage
+///
+/// ```dart
+/// const PasswordInput(label: 'password');
+/// ```
+///
+/// ### Custom mask glyph (`obscuringCharacter`)
+///
+/// Change the character rendered in place of each typed character (default
+/// `'•'`):
+///
+/// ```dart
+/// const PasswordInput(label: 'api token', obscuringCharacter: '*');
+/// ```
+///
+/// ### Pre-filled secret (`initialValue`)
+///
+/// ```dart
+/// const PasswordInput(label: 'passphrase', initialValue: 'temporary');
+/// ```
+///
+/// ### Empty-field hint (`placeholder`)
+///
+/// ```dart
+/// const PasswordInput(label: 'password', placeholder: 'Enter passphrase');
+/// ```
+///
+/// ### Custom editor width (`width`)
+///
+/// ```dart
+/// const PasswordInput(label: 'pin', width: 16);
+/// ```
+///
+/// ### Standalone focus (`standaloneFocused`)
+///
+/// ```dart
+/// const PasswordInput(label: 'password', standaloneFocused: false);
+/// ```
 class PasswordInput extends _TextInputBase {
   const PasswordInput({
     super.key,
@@ -202,6 +454,58 @@ class PasswordInput extends _TextInputBase {
 /// plain Enter accepts a highlighted suggestion, and Escape dismisses the
 /// list until the text changes or an arrow key reopens it. Users can still
 /// submit arbitrary text that matches no suggestion.
+///
+/// ### Basic usage
+///
+/// ```dart
+/// const SuggestedTextInput(label: 'region');
+/// ```
+///
+/// ### Inline hints (`suggestions`)
+///
+/// Provide [TextSuggestion] entries to display prefix-matched hints while
+/// focused:
+///
+/// ```dart
+/// const SuggestedTextInput(
+///   label: 'region',
+///   suggestions: [
+///     TextSuggestion(label: 'US East', value: 'us-east-1'),
+///     TextSuggestion(label: 'EU West', value: 'eu-west-1'),
+///   ],
+/// );
+/// ```
+///
+/// ### Pre-filled text (`initialValue`)
+///
+/// ```dart
+/// const SuggestedTextInput(
+///   label: 'region',
+///   initialValue: 'us-east-1',
+///   suggestions: [TextSuggestion(label: 'us-east-1')],
+/// );
+/// ```
+///
+/// ### Empty-field hint (`placeholder`)
+///
+/// ```dart
+/// const SuggestedTextInput(
+///   label: 'owning team',
+///   placeholder: 'Start typing a team',
+/// );
+/// ```
+///
+/// ### Custom editor width (`width`)
+///
+/// ```dart
+/// const SuggestedTextInput(label: 'cluster', width: 46);
+/// ```
+///
+/// ### Standalone focus (`standaloneFocused`)
+///
+/// ```dart
+/// const SuggestedTextInput(label: 'cluster', standaloneFocused: false);
+/// ```
 class SuggestedTextInput extends _TextInputBase {
   const SuggestedTextInput({
     super.key,

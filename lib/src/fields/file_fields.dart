@@ -41,6 +41,51 @@ final class FilePathValue {
 /// Empty text means no path has been answered. Non-empty text is emitted as a
 /// [FilePathValue] exactly as typed, including unfinished or malformed input;
 /// validation belongs to the consuming application.
+///
+/// ### Basic usage
+///
+/// ```dart
+/// const FilePathInput(label: 'config file');
+/// ```
+///
+/// ### Pre-filled path (`initialValue`)
+///
+/// ```dart
+/// const FilePathInput(label: 'config file', initialValue: 'vesper.yaml');
+/// ```
+///
+/// ### Expected entity kind (`selectionKind`)
+///
+/// Records whether the consuming application expects a file, directory, or
+/// any filesystem entity on the emitted [FilePathValue]:
+///
+/// ```dart
+/// const FilePathInput(
+///   label: 'output directory',
+///   selectionKind: FileSelectionKind.directory,
+/// );
+/// ```
+///
+/// ### Change notifications (`onChanged`)
+///
+/// ```dart
+/// FilePathInput(
+///   label: 'rollback plan',
+///   onChanged: (value) => print('Current path: $value'),
+/// );
+/// ```
+///
+/// ### Custom editor width (`width`)
+///
+/// ```dart
+/// const FilePathInput(label: 'config file', width: 60);
+/// ```
+///
+/// ### Standalone focus (`standaloneFocused`)
+///
+/// ```dart
+/// const FilePathInput(label: 'config file', standaloneFocused: false);
+/// ```
 class FilePathInput extends StatefulFormField {
   const FilePathInput({
     super.key,
@@ -130,6 +175,51 @@ class FilePathInputState extends FormFieldState<FilePathInput> {
 /// list and clears the draft. Adding an equivalent path again is ignored;
 /// pressing Backspace with an empty draft removes the most recently added
 /// path. Paths are preserved exactly as typed and no file contents are read.
+///
+/// ### Basic usage
+///
+/// ```dart
+/// const MultiFilePathInput(label: 'attachments');
+/// ```
+///
+/// ### Pre-filled paths (`initialValues`)
+///
+/// ```dart
+/// const MultiFilePathInput(
+///   label: 'attachments',
+///   initialValues: ['README.md', 'CHANGELOG.md'],
+/// );
+/// ```
+///
+/// ### Expected entity kind (`selectionKind`)
+///
+/// ```dart
+/// const MultiFilePathInput(
+///   label: 'source files',
+///   selectionKind: FileSelectionKind.file,
+/// );
+/// ```
+///
+/// ### Change notifications (`onChanged`)
+///
+/// ```dart
+/// MultiFilePathInput(
+///   label: 'attachments',
+///   onChanged: (values) => print('Selected ${values.length} paths'),
+/// );
+/// ```
+///
+/// ### Custom editor width (`width`)
+///
+/// ```dart
+/// const MultiFilePathInput(label: 'attachments', width: 64);
+/// ```
+///
+/// ### Standalone focus (`standaloneFocused`)
+///
+/// ```dart
+/// const MultiFilePathInput(label: 'attachments', standaloneFocused: false);
+/// ```
 class MultiFilePathInput extends StatefulFormField {
   const MultiFilePathInput({
     super.key,
@@ -521,6 +611,61 @@ abstract class _FilePickerFieldState<C extends StatefulFormField>
 /// file or directory when its kind is allowed. Backspace or ArrowLeft moves
 /// to the parent directory. The picker lists names only; it never loads file
 /// contents.
+///
+/// ### Basic usage
+///
+/// ```dart
+/// const FilePickerInput(label: 'manifest');
+/// ```
+///
+/// ### Starting directory (`startDirectory`)
+///
+/// ```dart
+/// const FilePickerInput(label: 'manifest', startDirectory: 'lib');
+/// ```
+///
+/// ### Pre-selected path (`initialValue`)
+///
+/// ```dart
+/// const FilePickerInput(label: 'manifest', initialValue: 'pubspec.yaml');
+/// ```
+///
+/// ### Restricting selectable entity kinds (`selectionKind`)
+///
+/// ```dart
+/// const FilePickerInput(
+///   label: 'export folder',
+///   selectionKind: FileSelectionKind.directory,
+/// );
+/// ```
+///
+/// ### Change notifications (`onChanged`)
+///
+/// ```dart
+/// FilePickerInput(
+///   label: 'manifest',
+///   onChanged: (value) => print('Picked: $value'),
+/// );
+/// ```
+///
+/// ### Viewport size (`maxEntries`, `width`)
+///
+/// [maxEntries] bounds how many directory rows render at once (scrolling as
+/// the highlight moves), while [width] sets the picker frame width in cells:
+///
+/// ```dart
+/// const FilePickerInput(
+///   label: 'manifest',
+///   maxEntries: 12,
+///   width: 64,
+/// );
+/// ```
+///
+/// ### Standalone focus (`standaloneFocused`)
+///
+/// ```dart
+/// const FilePickerInput(label: 'manifest', standaloneFocused: false);
+/// ```
 class FilePickerInput extends StatefulFormField {
   const FilePickerInput({
     super.key,
@@ -680,6 +825,70 @@ String _displayName(String path) {
 /// highlighted file or directory when its kind is allowed. Backspace or
 /// ArrowLeft moves to the parent directory. Selection order is preserved,
 /// equivalent paths are deduplicated, and file contents are never loaded.
+///
+/// ### Basic usage
+///
+/// ```dart
+/// const MultiFilePickerInput(label: 'files to bundle');
+/// ```
+///
+/// ### Starting directory (`startDirectory`)
+///
+/// ```dart
+/// const MultiFilePickerInput(
+///   label: 'source files',
+///   startDirectory: 'lib',
+/// );
+/// ```
+///
+/// ### Pre-selected paths (`initialValues`)
+///
+/// ```dart
+/// const MultiFilePickerInput(
+///   label: 'files to bundle',
+///   initialValues: ['README.md', 'LICENSE'],
+/// );
+/// ```
+///
+/// ### Restricting selectable entity kinds (`selectionKind`)
+///
+/// ```dart
+/// const MultiFilePickerInput(
+///   label: 'watch directories',
+///   selectionKind: FileSelectionKind.directory,
+/// );
+/// ```
+///
+/// ### Change notifications (`onChanged`)
+///
+/// ```dart
+/// MultiFilePickerInput(
+///   label: 'files to bundle',
+///   onChanged: (values) => print('Count: ${values.length}'),
+/// );
+/// ```
+///
+/// ### Viewport size (`maxEntries`, `width`)
+///
+/// [maxEntries] controls the visible listing window and [width] controls the
+/// picker container width in terminal cells:
+///
+/// ```dart
+/// const MultiFilePickerInput(
+///   label: 'files to bundle',
+///   maxEntries: 10,
+///   width: 64,
+/// );
+/// ```
+///
+/// ### Standalone focus (`standaloneFocused`)
+///
+/// ```dart
+/// const MultiFilePickerInput(
+///   label: 'files to bundle',
+///   standaloneFocused: false,
+/// );
+/// ```
 class MultiFilePickerInput extends StatefulFormField {
   const MultiFilePickerInput({
     super.key,

@@ -33,6 +33,53 @@ enum NumericTextMode {
 /// input, and unfinished input such as `-`, `.`, or `1.` are preserved. The
 /// optional numeric constraints are used only when [keyboardStepping] is
 /// enabled; they are never a validation gate and never block form submission.
+///
+/// ### Basic usage
+///
+/// ```dart
+/// const NumericTextField(label: 'port');
+/// ```
+///
+/// ### Pre-filled numeric text (`initialValue`)
+///
+/// ```dart
+/// const NumericTextField(label: 'port', initialValue: '8080');
+/// ```
+///
+/// ### Empty-field hint (`placeholder`)
+///
+/// ```dart
+/// const NumericTextField(label: 'port', placeholder: 'e.g. 8080');
+/// ```
+///
+/// ### Custom editor width (`width`)
+///
+/// ```dart
+/// const NumericTextField(label: 'port', width: 12);
+/// ```
+///
+/// ### Keyboard stepping (`keyboardStepping`, `mode`, `minimum`, `maximum`, `step`)
+///
+/// [keyboardStepping] enables Up/Down arrow adjustment, which uses [mode]
+/// (`NumericTextMode.integer` or `NumericTextMode.decimal`), snaps to [step]
+/// increments anchored at [minimum] (or `0`), and clamps to `[minimum, maximum]`:
+///
+/// ```dart
+/// const NumericTextField(
+///   label: 'discount',
+///   mode: NumericTextMode.decimal,
+///   keyboardStepping: true,
+///   minimum: 0,
+///   maximum: 50,
+///   step: 0.5,
+/// );
+/// ```
+///
+/// ### Standalone focus (`standaloneFocused`)
+///
+/// ```dart
+/// const NumericTextField(label: 'port', standaloneFocused: false);
+/// ```
 class NumericTextField extends StatefulFormField {
   const NumericTextField({
     super.key,
@@ -172,6 +219,50 @@ class NumericTextFieldState extends FormFieldState<NumericTextField> {
 /// [pageStep] (ten steps by default), and Home/End jump to configured inclusive
 /// bounds. Adjustments snap to `minimum` (or zero) plus a whole number of
 /// steps and clamp without wrapping.
+///
+/// ### Basic usage
+///
+/// ```dart
+/// const IntegerStepperField(label: 'retries');
+/// ```
+///
+/// ### Starting value (`initialValue`)
+///
+/// ```dart
+/// const IntegerStepperField(label: 'retries', initialValue: 3);
+/// ```
+///
+/// ### Inclusive bounds (`minimum`, `maximum`)
+///
+/// [minimum] and [maximum] clamp adjustments and enable Home/End jumping.
+/// When [initialValue] is omitted, the field starts at [minimum]:
+///
+/// ```dart
+/// const IntegerStepperField(
+///   label: 'retention days',
+///   minimum: 7,
+///   maximum: 365,
+/// );
+/// ```
+///
+/// ### Small and large increments (`step`, `pageStep`)
+///
+/// [step] controls Arrow keys and [pageStep] controls PageUp/PageDown
+/// (defaulting to `step * 10`):
+///
+/// ```dart
+/// const IntegerStepperField(
+///   label: 'batch size',
+///   step: 5,
+///   pageStep: 25,
+/// );
+/// ```
+///
+/// ### Standalone focus (`standaloneFocused`)
+///
+/// ```dart
+/// const IntegerStepperField(label: 'retries', standaloneFocused: false);
+/// ```
 class IntegerStepperField extends StatefulFormField {
   const IntegerStepperField({
     super.key,
@@ -276,6 +367,44 @@ class IntegerStepperFieldState extends FormFieldState<IntegerStepperField> {
 /// Its interaction and keyboard contract match [IntegerStepperField], but the
 /// answer is always a finite typed `double` and decimal steps are snapped with
 /// decimal-aware rounding to avoid binary floating-point artifacts.
+///
+/// ### Basic usage
+///
+/// ```dart
+/// const DecimalStepperField(label: 'timeout seconds');
+/// ```
+///
+/// ### Starting value (`initialValue`)
+///
+/// ```dart
+/// const DecimalStepperField(label: 'timeout seconds', initialValue: 2.5);
+/// ```
+///
+/// ### Inclusive bounds (`minimum`, `maximum`)
+///
+/// ```dart
+/// const DecimalStepperField(
+///   label: 'scale factor',
+///   minimum: 0.5,
+///   maximum: 4.0,
+/// );
+/// ```
+///
+/// ### Small and large increments (`step`, `pageStep`)
+///
+/// ```dart
+/// const DecimalStepperField(
+///   label: 'opacity',
+///   step: 0.1,
+///   pageStep: 0.5,
+/// );
+/// ```
+///
+/// ### Standalone focus (`standaloneFocused`)
+///
+/// ```dart
+/// const DecimalStepperField(label: 'opacity', standaloneFocused: false);
+/// ```
 class DecimalStepperField extends StatefulFormField {
   const DecimalStepperField({
     super.key,
@@ -384,6 +513,53 @@ class DecimalStepperFieldState extends FormFieldState<DecimalStepperField> {
 /// with step 1. Left/Right adjust by one step, Up/Down adjust by [pageStep]
 /// (ten steps by default), and Home/End jump to the inclusive bounds. The
 /// answer is a typed `int`.
+///
+/// ### Basic usage
+///
+/// ```dart
+/// const IntegerRangeField(label: 'volume');
+/// ```
+///
+/// ### Starting value (`initialValue`)
+///
+/// ```dart
+/// const IntegerRangeField(label: 'volume', initialValue: 60);
+/// ```
+///
+/// ### Domain bounds (`minimum`, `maximum`)
+///
+/// ```dart
+/// const IntegerRangeField(
+///   label: 'rating',
+///   minimum: 1,
+///   maximum: 10,
+/// );
+/// ```
+///
+/// ### Small and large increments (`step`, `pageStep`)
+///
+/// ```dart
+/// const IntegerRangeField(
+///   label: 'cpu percent',
+///   step: 5,
+///   pageStep: 20,
+/// );
+/// ```
+///
+/// ### Visual track width (`trackWidth`)
+///
+/// Sets the number of terminal cells rendered for the slider track (default
+/// `18`, minimum `2`):
+///
+/// ```dart
+/// const IntegerRangeField(label: 'volume', trackWidth: 30);
+/// ```
+///
+/// ### Standalone focus (`standaloneFocused`)
+///
+/// ```dart
+/// const IntegerRangeField(label: 'volume', standaloneFocused: false);
+/// ```
 class IntegerRangeField extends StatefulFormField {
   const IntegerRangeField({
     super.key,
@@ -496,6 +672,52 @@ class IntegerRangeFieldState extends FormFieldState<IntegerRangeField> {
 /// Its keyboard contract matches [IntegerRangeField]. The answer is a finite
 /// typed `double`, with decimal-aware snapping so a step such as 0.1 displays
 /// and emits 0.4 rather than a long binary floating-point expansion.
+///
+/// ### Basic usage
+///
+/// ```dart
+/// const DecimalRangeField(label: 'threshold');
+/// ```
+///
+/// ### Starting value (`initialValue`)
+///
+/// ```dart
+/// const DecimalRangeField(label: 'threshold', initialValue: 25.0);
+/// ```
+///
+/// ### Domain bounds (`minimum`, `maximum`)
+///
+/// ```dart
+/// const DecimalRangeField(
+///   label: 'temperature',
+///   minimum: 0.0,
+///   maximum: 2.0,
+/// );
+/// ```
+///
+/// ### Small and large increments (`step`, `pageStep`)
+///
+/// ```dart
+/// const DecimalRangeField(
+///   label: 'temperature',
+///   minimum: 0.0,
+///   maximum: 2.0,
+///   step: 0.1,
+///   pageStep: 0.5,
+/// );
+/// ```
+///
+/// ### Visual track width (`trackWidth`)
+///
+/// ```dart
+/// const DecimalRangeField(label: 'threshold', trackWidth: 24);
+/// ```
+///
+/// ### Standalone focus (`standaloneFocused`)
+///
+/// ```dart
+/// const DecimalRangeField(label: 'threshold', standaloneFocused: false);
+/// ```
 class DecimalRangeField extends StatefulFormField {
   const DecimalRangeField({
     super.key,

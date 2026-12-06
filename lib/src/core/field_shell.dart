@@ -6,6 +6,16 @@ import 'package:nocterm/nocterm.dart';
 /// the focused field with a `>` indicator, and lays out the field's
 /// interactive body beneath the label. Catalog field components compose
 /// this shell rather than re-implementing label presentation.
+///
+/// ### Basic usage
+///
+/// ```dart
+/// FieldShell(
+///   label: 'custom token',
+///   focused: true,
+///   child: const Text('abc-123'),
+/// );
+/// ```
 class FieldShell extends StatelessComponent {
   const FieldShell({
     super.key,
